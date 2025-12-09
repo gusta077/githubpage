@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfólio | Desenvolvedor Front-end</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- RESET E GERAL --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+        scroll-behavior: smooth; /* Rolagem suave */
+      }
+
+      :root {
+        --primary-color: #5845d4; /* Roxo Principal */
+        --dark-text: #1a1a1a;
+        --light-text: #666;
+        --bg-light: #fcfcfc;
+        --bg-offset: #f4f4f9;
+      }
+
+      body {
+        background-color: var(--bg-light);
+        color: var(--dark-text);
+        overflow-x: hidden;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: 0.3s;
+      }
+      ul {
+        list-style: none;
+      }
+
+      /* --- HERO SECTION (A PARTE DE CIMA) --- */
+      .hero-container {
+        display: flex;
+        min-height: 100vh;
+        width: 100%;
+      }
+
+      .left-side {
+        width: 50%;
+        padding: 40px 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        z-index: 10;
+      }
+
+      /* Header */
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .logo {
+        font-weight: 700;
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo span {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background-color: var(--primary-color);
+        border-radius: 50%;
+      }
+
+      .social-nav {
+        display: flex;
+        gap: 30px;
+        font-size: 0.9rem;
+        color: var(--light-text);
+        font-weight: 500;
+      }
+
+      .social-nav a:hover {
+        color: var(--primary-color);
+      }
+
+      /* Conteúdo Hero */
+      .hero-content {
+        margin-top: -50px;
+      }
+
+      .small-tag {
+        color: var(--primary-color);
+        font-weight: 600;
+        margin-bottom: 20px;
+        display: block;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+      }
+
+      .small-tag::before {
+        content: "";
+        display: inline-block;
+        width: 30px;
+        height: 2px;
+        background: var(--primary-color);
+        vertical-align: middle;
+        margin-right: 10px;
+      }
+
+      h1 {
+        font-size: 3.5rem;
+        line-height: 1.2;
+        color: #111;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      h1 span {
+        color: #555;
+      }
+
+      p.hero-desc {
+        max-width: 400px;
+        color: var(--light-text);
+        line-height: 1.6;
+        margin-bottom: 30px;
+      }
+
+      .btn-primary {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: var(--primary-color);
+        color: #fff;
+        border-radius: 5px;
+        font-weight: 600;
+        box-shadow: 0 5px 15px rgba(88, 69, 212, 0.3);
+      }
+      .btn-primary:hover {
+        background-color: #4636aa;
+        transform: translateY(-2px);
+      }
+
+      /* Scroll Down */
+      .scroll-indicator {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #888;
+        cursor: pointer;
+      }
+      .scroll-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* LADO DIREITO (ARTE) */
+      .right-side {
+        width: 50%;
+        background-color: var(--primary-color);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Cubos CSS (Visual) */
+      .cube-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        perspective: 1000px;
+      }
+      .shape-big {
+        width: 300px;
+        height: 150px;
+        background: #4736b8;
+        bottom: 20%;
+        left: 10%;
+        position: absolute;
+        transform: rotate(-10deg) skew(20deg);
+        z-index: 2;
+      }
+      .shape-big::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        left: 50px;
+        width: 100%;
+        height: 100px;
+        background: #7a68ea;
+        transform: skew(-45deg);
+      }
+      .shape-yellow {
+        width: 150px;
+        height: 100px;
+        background: #ffc64a;
+        top: 50%;
+        right: 15%;
+        position: absolute;
+        transform: translateY(-50%) skew(0deg);
+        z-index: 3;
+        box-shadow: -10px 10px 20px rgba(0, 0, 0, 0.1);
+      }
+      .shape-yellow::before {
+        content: "";
+        position: absolute;
+        top: -60px;
+        left: 30px;
+        width: 100%;
+        height: 60px;
+        background: #ffe08a;
+        transform: skew(-45deg);
+      }
+      .shape-yellow::after {
+        content: "";
+        position: absolute;
+        top: -60px;
+        left: -30px;
+        width: 60px;
+        height: 100%;
+        background: #eeb025;
+        transform: skewY(-45deg);
+        transform-origin: right bottom;
+      }
+      .orange-ball {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        background: #ff7e36;
+        border-radius: 50%;
+        top: 55%;
+        left: 45%;
+        z-index: 5;
+        box-shadow: 0 10px 20px rgba(255, 126, 54, 0.4);
+      }
+
+      /* --- SEÇÃO CURRÍCULO (NOVA) --- */
+      .resume-section {
+        padding: 100px 80px;
+        background-color: var(--bg-light);
+      }
+
+      .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 50px;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 4px;
+        background-color: var(--primary-color);
+        margin-top: 10px;
+      }
+
+      .resume-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+      }
+
+      .resume-col h3 {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+        color: #333;
+      }
+
+      /* Item de Currículo */
+      .resume-item {
+        margin-bottom: 30px;
+        padding-left: 20px;
+        border-left: 3px solid #ddd;
+        transition: 0.3s;
+      }
+      .resume-item:hover {
+        border-left-color: var(--primary-color);
+      }
+
+      .resume-item h4 {
+        font-size: 1.1rem;
+        color: #111;
+      }
+      .resume-item span {
+        font-size: 0.9rem;
+        color: var(--primary-color);
+        font-weight: 600;
+        display: block;
+        margin: 5px 0;
+      }
+      .resume-item p {
+        font-size: 0.95rem;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* Skills Tags */
+      .skills-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .skill-tag {
+        padding: 8px 16px;
+        background: #eee;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #555;
+      }
+      .skill-tag:hover {
+        background: var(--primary-color);
+        color: #fff;
+      }
+
+      /* --- RESPONSIVIDADE --- */
+      @media (max-width: 900px) {
+        .hero-container {
+          flex-direction: column;
+        }
+        .left-side,
+        .right-side {
+          width: 100%;
+        }
+        .right-side {
+          height: 350px;
+          order: 1;
+        }
+        .left-side {
+          padding: 40px 30px;
+          order: 2;
+        }
+        h1 {
+          font-size: 2.5rem;
+        }
+        .resume-section {
+          padding: 60px 30px;
+        }
+        .resume-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero-container">
+      <section class="left-side">
+        <header>
+          <div class="logo"><span></span>PORTFÓLIO.</div>
+          <nav>
+            <ul class="social-nav">
+              <li>
+                <a href="https://github.com/gusta077/githubpage" target="_blank"
+                  >GitHub</a
+                >
+              </li>
+              <li>
+                <a href="https://www.instagram.com/gustavox.17/" target="_blank"
+                  >instagram</a
+                >
+              </li>
+            </ul>
+          </nav>
+        </header>
+
+        <div class="hero-content">
+          <span class="small-tag">Portfólio de Desenvolvedor</span>
+          <h1>
+            Olá, eu sou o<br />
+            <span>Gustavo batista de Oliveira.</span>
+          </h1>
+
+          <p class="hero-desc">
+            Sou um desenvolvedor apaixonado por criar interfaces modernas e
+            soluções eficientes em React, Design e Front-end.
+          </p>
+
+          <a href="#curriculo" class="btn-primary">Ver Currículo</a>
+        </div>
+
+        <a href="#curriculo" class="scroll-indicator">
+          <div class="scroll-icon">↓</div>
+          <span>Role para ver mais</span>
+        </a>
+      </section>
+
+      <section class="right-side">
+        <div class="cube-container">
+          <div class="shape-big"></div>
+          <div class="shape-yellow"></div>
+          <div class="orange-ball"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="resume-section" id="curriculo">
+      <h2 class="section-title">Meu Currículo</h2>
+
+      <div class="resume-grid">
+        <div class="resume-col">
+          <h3>Educação & Formação</h3>
+
+          <div class="resume-item">
+            <h4>Instituição de Ensino (Ex: IFRJ)</h4>
+            <span>2023 - Presente</span>
+            <p>
+              Curso técnico ou graduação em andamento. Focado em desenvolvimento
+              de sistemas e tecnologias web.
+            </p>
+          </div>
+          <div class="resume-item">
+            <h4>Ensino Médio</h4>
+            <span>Conclusão: 2023</span>
+            <p>Formação base com foco em exatas.</p>
+          </div>
+        </div>
+
+        <div class="resume-col">
+          <h3>Minhas Habilidades</h3>
+          <div class="skills-container" style="margin-bottom: 40px">
+            <span class="skill-tag">HTML5 & CSS3</span>
+            <span class="skill-tag">JavaScript (ES6+)</span>
+            <span class="skill-tag">React.js</span>
+            <span class="skill-tag">Git & GitHub</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">SQL</span>
+          </div>
+
+          <h3>Projetos Recentes</h3>
+
+          <div class="resume-item">
+            <h4>Clone do Spotify</h4>
+            <span>React.js + API</span>
+            <p>
+              Desenvolvimento de uma interface de player de música funcional,
+              replicando o design system do Spotify.
+            </p>
+          </div>
+
+          <div class="resume-item">
+            <h4>Portfólio Pessoal</h4>
+            <span>HTML5 + CSS3</span>
+            <p>
+              Este site que você está vendo, focado em performance e design
+              responsivo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
